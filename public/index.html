@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Risk Photo (Fine–Kinney)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Risk Photo (Fine–Kinney)</h1>
+    <p>Sube una foto y obtén un registro preliminar de riesgos usando Fine–Kinney (L×E×C).</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Subir fotografía</h2>
+
+      <form id="frm">
+        <label class="file">
+          <input id="photo" name="photo" type="file" accept="image/*" required />
+          <span>Seleccionar imagen…</span>
+        </label>
+
+        <div class="row">
+          <div>
+            <label>Tipo de sitio (cualquier giro)</label>
+            <input name="siteType" placeholder="Ej. almacén, obra, oficina, planta, laboratorio" value="general"/>
+          </div>
+          <div>
+            <label>Proceso/área</label>
+            <input name="process" placeholder="Ej. embarques, mantenimiento, línea, cocina, clínica" value="general"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>País</label>
+            <input name="country" value="México"/>
+          </div>
+          <div>
+            <label>Modelo OpenAI (opcional)</label>
+            <input name="modelHint" placeholder="Ej. gpt-4.1-mini (se configura en .env)" disabled />
+          </div>
+        </div>
+
+        <label>Notas (opcional)</label>
+        <textarea name="notes" placeholder="Ej. Turno nocturno, acceso restringido, personal nuevo, historial de incidentes..."></textarea>
+
+        <button id="btn" type="submit">Analizar riesgos</button>
+        <p class="muted">
+          Resultado preliminar: valida en piso, con procedimientos y mediciones cuando aplique.
+        </p>
+      </form>
+
+      <div id="previewWrap" class="previewWrap hidden">
+        <h3>Vista previa</h3>
+        <img id="preview" alt="Vista previa"/>
+      </div>
+
+      <details class="scale">
+        <summary>Ver escalas Fine–Kinney (L, E, C) usadas</summary>
+        <div class="scaleGrid">
+          <div>
+            <h4>L (Likelihood)</h4>
+            <ul>
+              <li>10 – Might well be expected</li>
+              <li>6 – Quite possible</li>
+              <li>3 – Unusual, but possible</li>
+              <li>1 – Only remotely possible</li>
+              <li>0.5 – Highly unlikely</li>
+              <li>0.2 – Practically impossible</li>
+              <li>0.1 – Virtually impossible</li>
+            </ul>
+          </div>
+          <div>
+            <h4>E (Exposure)</h4>
+            <ul>
+              <li>10 – Continuous</li>
+              <li>6 – Daily</li>
+              <li>3 – Weekly / occasional</li>
+              <li>2 – Monthly</li>
+              <li>1 – Few times / year</li>
+              <li>0.5 – Very rare</li>
+            </ul>
+          </div>
+          <div>
+            <h4>C (Consequence)</h4>
+            <ul>
+              <li>100 – Many fatalities</li>
+              <li>40 – Multiple fatalities</li>
+              <li>15 – A fatality</li>
+              <li>7 – Serious injury</li>
+              <li>3 – Disability</li>
+              <li>1 – First aid</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+    </section>
+
+    <section class="card">
+      <h2>2) Resultados</h2>
+      <div id="status" class="status">Sin análisis aún.</div>
+
+      <div class="actions">
+        <button id="csv" disabled>Exportar CSV</button>
+        <button id="copy" disabled>Copiar JSON</button>
+      </div>
+
+      <div id="summary" class="summary"></div>
+
+      <div class="tableWrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Categoría</th>
+              <th>Peligro</th>
+              <th>Evidencia</th>
+              <th>L</th>
+              <th>E</th>
+              <th>C</th>
+              <th>R</th>
+              <th>Banda</th>
+              <th>Controles recomendados (resumen)</th>
+              <th>Conf.</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="raw">
+        <summary>Ver JSON completo</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>MVP • Fine–Kinney (L×E×C)</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
