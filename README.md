@@ -1,32 +1,37 @@
-# Risk Photo (Fine–Kinney) — MVP
+# Risk Photo (Fine–Kinney)
 
-App web para que ingenieros EHS suban una fotografía y obtengan un registro preliminar de riesgos usando Fine–Kinney (L×E×C) con salida estructurada (JSON) y exportación CSV.
+App web para **subir una fotografía** y obtener un **registro preliminar de riesgos** usando la metodología **Fine–Kinney (L×E×C)** con salida en **tabla**, **CSV** y **JSON**.
 
-## Requisitos
-- Node.js 18+ recomendado
-- Una API key de OpenAI en `OPENAI_API_KEY`
+## ✅ App en producción (Render)
+👉 https://risk-photo-fine-app.onrender.com
 
-## Instalación
-1) Instala dependencias:
+---
+
+## ¿Qué hace?
+- Sube una foto del área/proceso
+- Detecta peligros probables (preliminar)
+- Calcula **L, E, C** y el **riesgo (R = L×E×C)**
+- Clasifica la banda (VeryHigh/High/Medium/Low)
+- Sugiere controles recomendados (ingeniería, administrativos, EPP)
+- Permite **Exportar CSV** y **Copiar JSON**
+
+---
+
+## Variables de entorno
+Esta app requiere una API Key de OpenAI.
+
+En Render configura:
+
+- `OPENAI_API_KEY` = tu key
+- (Opcional) `OPENAI_MODEL` = gpt-4.1-mini
+
+> Nota: No subas tu `.env` al repo. Ya está ignorado por `.gitignore`.
+
+---
+
+## Desarrollo local (opcional)
+Requisitos: Node.js 18+
+
+1. Instala dependencias:
 ```bash
 npm install
-```
-
-2) Crea un archivo `.env` junto a `server.js` con:
-```bash
-OPENAI_API_KEY=TU_API_KEY
-OPENAI_MODEL=gpt-4.1-mini
-PORT=3000
-```
-
-3) Ejecuta:
-```bash
-npm run start
-```
-
-4) Abre:
-http://localhost:3000
-
-## Privacidad
-- Por defecto `store: false` en la llamada a OpenAI.
-- Aun así, la imagen se envía a la API para el análisis (no es procesamiento local).
